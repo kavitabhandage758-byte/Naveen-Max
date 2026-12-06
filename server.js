@@ -60,7 +60,7 @@ ensureTailwindCss();
 app.use(express.json({ limit: '16kb' }));
 
 app.use((req, res, next) => {
-  const blocked = ['/data', '/server.js', '/package.json', '/package-lock.json', '/bun.lock', '/tailwind.config.js', '/src/input.css'];
+  const blocked = ['/data', '/scripts', '/public', '/server.js', '/package.json', '/package-lock.json', '/bun.lock', '/tailwind.config.js', '/vercel.json', '/src/input.css', '/api/reviews.js'];
   if (blocked.some((prefix) => req.path === prefix || req.path.startsWith(prefix + '/'))) {
     return res.status(404).send('Not found');
   }
